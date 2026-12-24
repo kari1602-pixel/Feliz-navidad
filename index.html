@@ -13,8 +13,8 @@
   ║  ✏️ 3  Fotos, fechas y descripciones                 ║
   ║  ✏️ 4  Los 5 agradecimientos (al inicio del script)  ║
   ║  ✏️ 5  Mensaje final                                 ║
-  ║  ✏️ 6  Foto sorpresa (final.jpg) y playlist          ║
-  ║  Las fotos van en la MISMA carpeta que este archivo. ║
+  ║  Las fotos están en la carpeta "fotos", junto a este ║
+  ║  archivo (sube las dos cosas a GitHub).              ║
   ╚══════════════════════════════════════════════════════╝
 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@ button{font-family:var(--texto);cursor:pointer;border:0}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* ── 1. Sobre ── */
-.sobre{position:relative;width:min(86vw,340px);aspect-ratio:10/7;margin:clamp(110px,20vh,140px) 0 10px;background:none;perspective:900px;
+.sobre{position:relative;width:min(78vw,300px);aspect-ratio:10/7;margin:clamp(90px,15vh,120px) 0 10px;background:none;perspective:900px;
   filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));animation:flotar 4s ease-in-out infinite}
 @keyframes flotar{50%{transform:translateY(-8px)}}
 .sobre>span{position:absolute;display:block}
@@ -210,11 +210,17 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
 /* ── Álbumes ── */
 .foto img{opacity:0;transition:opacity .9s}
 .foto img.ver{opacity:1}
-.collage .recuerdo:nth-child(3){left:24%;top:51%;--giro:-3deg}
 .cuenta{font-size:.9rem;font-style:italic;margin-bottom:6px}
 #visor .foto{cursor:pointer}
-.foto.favorita{height:min(40vh,400px);height:min(40dvh,400px)}
-.foto.favorita::before{content:"✦ Aquí irá nuestra foto de hoy ✦";text-align:center;padding:0 16px}
+
+.carga svg{width:210px;height:193px}
+.carga.estalla svg{animation:estallar .7s ease-out forwards}
+@keyframes estallar{0%{transform:scale(1);opacity:1}30%{transform:scale(1.3)}100%{transform:scale(2.4);opacity:0}}
+#mensajeFinal:not(.visible){display:none}
+#mensajeFinal.visible{animation:aparecer 1.4s ease-out}
+@keyframes aparecer{from{opacity:0;transform:translateY(14px)}}
+.final-p{font-size:1.18rem;line-height:1.5}
+.firma-final{font-family:var(--titulo);font-size:2rem;color:var(--oro-claro)}
 </style>
 </head>
 <body>
@@ -223,13 +229,13 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
 <canvas id="fiesta"></canvas>
 <div id="visor" role="dialog" aria-modal="true" aria-label="Recuerdo"></div>
 <div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="progreso" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progreso" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 
 <!-- ═════════ PANTALLA 1 · PORTADA ═════════ -->
 <section class="pantalla activa">
   <div class="contenido">
     <!-- ✏️ 1: título de la portada (puedes poner su nombre o apodo) -->
-    <h1>Para ti, mi amor</h1>
+    <h1>Buenas buenas!! Tal vez no lo esperabas...</h1>
 
     <button class="sobre" id="sobre" aria-label="Abrir el sobre">
       <span class="s-fondo"></span>
@@ -241,7 +247,7 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
       <span class="sello">Para ti, en esta Navidad</span>
     </button>
 
-    <p class="nota" id="pista">Toca el sello para abrirlo</p>
+    <p class="nota" id="pista">Toca el sello mi amor</p>
     <button class="btn oculto siguiente" id="abrirCarta">Leer mi carta</button>
   </div>
 </section>
@@ -251,9 +257,9 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
   <div class="contenido">
     <div class="papel">
       <!-- ✏️ 2: saludo y texto de la carta -->
-      <h2>Hola, mi amor</h2>
-      <p>Antes de que termine el año quise detenerme un momento y recordar contigo todo lo bonito que vivimos juntos.</p>
-      <p>Las risas, los abrazos, los días especiales y también los más sencillos. Esta tarjeta es un pedacito de todo eso, hecho solo para ti.</p>
+      <h2>Jerry!!</h2>
+      <p>Antes que termine el año, quise detenerme un momento para recordar el tiempo que hemos compartido, las risas, los abrazos, días especiales y también los más sencillos a tu lado.</p>
+      <p>Esta tarjeta es un pedacito de todo lo que tengo guardado en mi corazón. Te amo demasiado.</p>
       <!-- ✏️ 2: tu firma -->
       <p class="firma">Con todo mi cariño ♥</p>
     </div>
@@ -269,42 +275,58 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
 
     <div class="collage" id="collage">
 
-      <!-- ✏️ 3: ÁLBUM 1 (foto1.jpg a foto5.jpg). Cambia fecha, título y descripción -->
+      <!-- ✏️ 3: ÁLBUM 1 (tuyyo1 a tuyyo5). Cambia fecha, título y descripción; las fotos están en la carpeta "fotos" -->
       <article class="recuerdo">
-        <div class="foto" data-nombre="foto1 a foto5">
-          <img src="foto1.jpg" alt="Tú y yo 1" class="ver" onerror="this.remove()">
-          <img src="foto2.jpg" alt="Tú y yo 2" onerror="this.remove()">
-          <img src="foto3.jpg" alt="Tú y yo 3" onerror="this.remove()">
-          <img src="foto4.jpg" alt="Tú y yo 4" onerror="this.remove()">
-          <img src="foto5.jpg" alt="Tú y yo 5" onerror="this.remove()">
+        <div class="foto" data-nombre="tuyyo1 a tuyyo5">
+          <img src="fotos/tuyyo1.jpg" alt="Tú y yo 1" class="ver" onerror="this.remove()">
+          <img src="fotos/tuyyo2.jpg" alt="Tú y yo 2" onerror="this.remove()">
+          <img src="fotos/tuyyo3.jpg" alt="Tú y yo 3" onerror="this.remove()">
+          <img src="fotos/tuyyo4.jpg" alt="Tú y yo 4" onerror="this.remove()">
+          <img src="fotos/tuyyo5.jpg" alt="Tú y yo 5" onerror="this.remove()">
         </div>
         <div class="fecha">2026</div>
         <h3>Tú y yo</h3>
-        <p>Contigo cualquier plan se vuelve mi favorito.</p>
+        <p>Contigo hasta lo cotidiano se siente especial.</p>
       </article>
 
-      <!-- ✏️ 3: ÁLBUM 2 (cumple1.jpg a cumple4.jpg). Cambia fecha, título y descripción -->
+      <!-- ✏️ 3: ÁLBUM 2 (cumple1 a cumple4). Cambia fecha, título y descripción; las fotos están en la carpeta "fotos" -->
       <article class="recuerdo">
         <div class="foto" data-nombre="cumple1 a cumple4">
-          <img src="cumple1.jpg" alt="Celebrar contigo 1" class="ver" onerror="this.remove()">
-          <img src="cumple2.jpg" alt="Celebrar contigo 2" onerror="this.remove()">
-          <img src="cumple3.jpg" alt="Celebrar contigo 3" onerror="this.remove()">
-          <img src="cumple4.jpg" alt="Celebrar contigo 4" onerror="this.remove()">
+          <img src="fotos/cumple1.jpg" alt="Celebrar contigo 1" class="ver" onerror="this.remove()">
+          <img src="fotos/cumple2.jpg" alt="Celebrar contigo 2" onerror="this.remove()">
+          <img src="fotos/cumple3.jpg" alt="Celebrar contigo 3" onerror="this.remove()">
+          <img src="fotos/cumple4.jpg" alt="Celebrar contigo 4" onerror="this.remove()">
         </div>
         <div class="fecha">CUMPLEAÑOS · 2026</div>
         <h3>Celebrar contigo</h3>
-        <p>Soplar velitas es más bonito cuando estás a mi lado.</p>
+        <p>Cada celebración es más bonita a tu lado.</p>
       </article>
 
-      <!-- ✏️ 3: ÁLBUM 3 (aventura1.jpg y aventura2.jpg). Cambia fecha, título y descripción -->
+      <!-- ✏️ 3: ÁLBUM 3 (aventura1 a aventura6). Cambia fecha, título y descripción; las fotos están en la carpeta "fotos" -->
       <article class="recuerdo">
-        <div class="foto" data-nombre="aventura1 y aventura2">
-          <img src="aventura1.jpg" alt="Nuestras aventuras 1" class="ver" onerror="this.remove()">
-          <img src="aventura2.jpg" alt="Nuestras aventuras 2" onerror="this.remove()">
+        <div class="foto" data-nombre="aventura1 a aventura6">
+          <img src="fotos/aventura1.jpg" alt="Nuestras aventuras 1" class="ver" onerror="this.remove()">
+          <img src="fotos/aventura2.jpg" alt="Nuestras aventuras 2" onerror="this.remove()">
+          <img src="fotos/aventura3.jpg" alt="Nuestras aventuras 3" onerror="this.remove()">
+          <img src="fotos/aventura4.jpg" alt="Nuestras aventuras 4" onerror="this.remove()">
+          <img src="fotos/aventura5.jpg" alt="Nuestras aventuras 5" onerror="this.remove()">
+          <img src="fotos/aventura6.jpg" alt="Nuestras aventuras 6" onerror="this.remove()">
         </div>
-        <div class="fecha">AVENTURAS · 2026</div>
+        <div class="fecha">PASEOS · 2026</div>
         <h3>Nuestras aventuras</h3>
-        <p>El mejor destino siempre es el que comparto contigo.</p>
+        <p>Los mejores planes son los que hago contigo.</p>
+      </article>
+
+      <!-- ✏️ 3: ÁLBUM 4 (navidad1 a navidad3). Cambia fecha, título y descripción; las fotos están en la carpeta "fotos" -->
+      <article class="recuerdo">
+        <div class="foto" data-nombre="navidad1 a navidad3">
+          <img src="fotos/navidad1.jpg" alt="Nuestra Navidad 1" class="ver" onerror="this.remove()">
+          <img src="fotos/navidad3.jpg" alt="Nuestra Navidad 2" onerror="this.remove()">
+          <img src="fotos/navidad2.jpg" alt="Nuestra Navidad 3" onerror="this.remove()">
+        </div>
+        <div class="fecha">NAVIDAD · 2026</div>
+        <h3>Nuestra Navidad</h3>
+        <p>Una Navidad hecha de sabores, tradición y cariño.</p>
       </article>
 
     </div>
@@ -316,7 +338,7 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
 <section class="pantalla">
   <div class="contenido" style="gap:12px">
     <h2>Gracias por tanto</h2>
-    <p class="nota">Toca cada esfera · <b id="contador">0 de 5</b></p>
+    <p class="nota">Toca cada esfera · <b id="contador">0 de 6</b></p>
 
     <div class="arbol" id="arbol">
       <svg id="pino" viewBox="0 0 300 400" aria-hidden="true"></svg>
@@ -330,41 +352,31 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
 
 <!-- ═════════ PANTALLA 5 · CIERRE ═════════ -->
 <section class="pantalla">
+  <!-- Corazón que se carga -->
   <div class="contenido" id="cierre">
-    <div class="estrella">✦</div>
-    <!-- ✏️ 5: mensaje final -->
-    <h1>¡Feliz Navidad, mi amor!</h1>
-    <p style="font-size:1.3rem;line-height:1.5">Mi mejor regalo de este año fue compartirlo contigo. Que vengan muchas Navidades más, juntos.</p>
+    <h2>Un último detalle</h2>
+    <div class="carga visible" id="carga">
+      <svg viewBox="0 0 100 92" aria-hidden="true">
+        <defs><clipPath id="forma"><path d="M50 88C20 66 3 49 3 28C3 13 14 3 27 3c10 0 18 6 23 15C55 9 63 3 73 3c13 0 24 10 24 25C97 49 80 66 50 88Z"/></clipPath></defs>
+        <g clip-path="url(#forma)">
+          <rect width="100" height="92" fill="#fbf4e6" opacity=".18"/>
+          <rect id="relleno" y="92" width="100" height="92" fill="#d2a950"/>
+        </g>
+        <path d="M50 88C20 66 3 49 3 28C3 13 14 3 27 3c10 0 18 6 23 15C55 9 63 3 73 3c13 0 24 10 24 25C97 49 80 66 50 88Z" fill="none" stroke="#f3dda4" stroke-width="2.5"/>
+      </svg>
+      <div id="porcentaje">0%</div>
+    </div>
+    <p class="nota" id="pistaCorazon">Toca el botón para cargar mi corazón</p>
     <!-- ✏️ 5: texto del botón -->
     <button class="btn" id="teamo">Te amo ♥</button>
   </div>
-  <div class="contenido carga" id="carga">
-    <svg viewBox="0 0 100 92" aria-hidden="true">
-      <defs><clipPath id="forma"><path d="M50 88C20 66 3 49 3 28C3 13 14 3 27 3c10 0 18 6 23 15C55 9 63 3 73 3c13 0 24 10 24 25C97 49 80 66 50 88Z"/></clipPath></defs>
-      <g clip-path="url(#forma)">
-        <rect width="100" height="92" fill="#fbf4e6" opacity=".18"/>
-        <rect id="relleno" y="92" width="100" height="92" fill="#d2a950"/>
-      </g>
-      <path d="M50 88C20 66 3 49 3 28C3 13 14 3 27 3c10 0 18 6 23 15C55 9 63 3 73 3c13 0 24 10 24 25C97 49 80 66 50 88Z" fill="none" stroke="#f3dda4" stroke-width="2.5"/>
-    </svg>
-    <div id="porcentaje">0%</div>
-    <p class="nota">Cargando todo lo que te quiero…</p>
-  </div>
-</section>
 
-<!-- ═════════ PANTALLA 6 · SORPRESA ═════════ -->
-<section class="pantalla">
-  <div class="contenido">
-    <!-- ✏️ 5: respuesta al "Te amo" (el texto está en el script) -->
-    <h2 id="respuesta"></h2>
-    <div class="polaroid">
-      <!-- ✏️ 6: MI FOTO FAVORITA. No edites nada: sube "final.jpg" a GitHub, junto a index.html -->
-      <div class="foto favorita" data-nombre="final.jpg"><img class="ver" id="favorita" src="final.jpg" alt="Mi foto favorita"></div>
-      <p>Mi foto favorita</p>
-    </div>
-    <p class="nota">Y esta es nuestra banda sonora</p>
-    <div id="reproductor">Aquí aparecerá su playlist 🎶</div>
-    <a class="btn oculto" id="spotify" target="_blank" rel="noopener">Abrir en Spotify</a>
+  <!-- ✏️ 5: MENSAJE FINAL (aparece cuando el corazón explota) -->
+  <div class="contenido" id="mensajeFinal">
+    <h1>¡Feliz Navidad, mi amor!!</h1>
+    <p class="final-p">Quiero que lleves esto contigo, que esa parte mía a la que te di acceso, te la lleves en tu corazón.</p>
+    <p class="final-p">Y así estés lejos, esa parte sigue siendo tuya, porque solo tú supiste entrar ahí.</p>
+    <p class="firma-final">Con todo mi amor, Kari</p>
     <button class="btn suave" id="reiniciar">Volver a empezar</button>
   </div>
 </section>
@@ -372,17 +384,13 @@ h1::after,.contenido>h2::after{content:"✦";display:block;font:.8rem var(--text
 <script>
 /* ✏️ 4: TUS 5 AGRADECIMIENTOS. Cambia solo el texto entre comillas. */
 const AGRADECIMIENTOS = [
-  "Gracias por escucharme con paciencia, incluso cuando ni yo sé explicar lo que siento.",
-  "Gracias por hacerme reír justo en los días en que más lo necesito.",
-  "Gracias por cuidarme con esos pequeños detalles que nunca paso por alto.",
-  "Gracias por creer en mí y animarme a ir por mis sueños.",
-  "Gracias por quererme tal como soy y hacer que contigo me sienta en casa."
+  "Gracias por escucharme con paciencia, incluso cuando ni yo sé explicar lo que siento, aún así tratas de entenderme.",
+  "Gracias por ser tú sin cubrirte, por confiarme tu lado vulnerable.",
+  "Gracias por cuidarme con esos detalles que nunca paso por alto, extrañaré mi arepita :(",
+  "Gracias por irrumpir en mi estructura, sólo tú tienes acceso, por favor!!",
+  "Gracias por sumar a mi vida de una manera positiva, dejas huella en mi familia también.",
+  "Gracias por quererme tal y como soy! Me siento segura, protegida, consentida y plena."
 ];
-/* ✏️ 5: respuesta al presionar "Te amo" */
-const RESPUESTA_TE_AMO = "Hoy y siempre ♥";
-/* ✏️ 6: pega entre las comillas el enlace de tu playlist (Compartir → Copiar enlace).
-   Ejemplo: "https://open.spotify.com/playlist/XXXXXXXX" (también sirve una canción o un álbum) */
-const PLAYLIST_SPOTIFY = "";
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -453,7 +461,7 @@ visor.addEventListener('click',cerrarVisor);
 addEventListener('keydown',e=>{ if(e.key==='Escape') cerrarVisor(); });
 
 /* ── Esferas ── */
-const posiciones = [[50,29],[39,47],[62,55],[32,71],[65,76]];   // [izquierda %, arriba %]
+const posiciones = [[50,29],[39,47],[62,55],[32,71],[65,76],[49,63]];   // [izquierda %, arriba %]
 const colores = ['#c9a45f','#b08a45','#d8bc7e','#9c7a3c','#c2a05c'];
 const vistas = new Set();
 AGRADECIMIENTOS.forEach((texto,i)=>{
@@ -493,15 +501,6 @@ AGRADECIMIENTOS.forEach((texto,i)=>{
   $('#pino').innerHTML = h;
 })();
 
-/* ── Foto favorita: acepta final.jpg, final.jpeg, final.png (o en mayúsculas) ── */
-(function(){
-  const img = $('#favorita');
-  const otros = ['final.jpeg','final.png','final.JPG','final.JPEG','final.PNG'];
-  const probar = ()=>{ if(otros.length) img.src = otros.shift(); else img.remove(); };
-  img.addEventListener('error',probar);
-  if(img.complete && !img.naturalWidth) probar();
-})();
-
 /* ── Nieve y confeti ── */
 const nieve = $('#nieve'), fiesta = $('#fiesta');
 const cn = nieve.getContext('2d'), cf = fiesta.getContext('2d');
@@ -516,11 +515,11 @@ copos = Array.from({length: calma?30:80},()=>({x:Math.random()*W,y:Math.random()
 
 const flotantes = Array.from({length: calma?0:12},()=>({x:Math.random(),y:Math.random(),s:Math.random()*14+10,v:Math.random()*.0006+.0004,f:Math.random()*6}));
 
-function lanzar(){
+function lanzar(ox=W/2, oy=H*.62){
   const tonos = ['#f1dca8','#c9a45f','#fff5dc','#a98746'];
   for(let i=0;i<(calma?30:110);i++){
     piezas.push({
-      x: W/2, y: H*.62,
+      x: ox, y: oy,
       vx: (Math.random()-.5)*11, vy: -Math.random()*14-3,
       s: Math.random()*9+7, giro: Math.random()*6, vg: (Math.random()-.5)*.25,
       corazon: Math.random()<.4, color: tonos[Math.floor(Math.random()*tonos.length)]
@@ -560,17 +559,8 @@ function animar(ahora){
 }
 requestAnimationFrame(animar);
 
-/* ── Te amo → corazón → sorpresa ── */
+/* ── Te amo → el corazón se carga, explota y aparece el mensaje ── */
 let cargando = false;
-function ponerPlaylist(){
-  const m = PLAYLIST_SPOTIFY.match(/open\.spotify\.com\/(?:intl-[\w-]+\/)?(playlist|track|album)\/(\w+)/);
-  const caja = $('#reproductor');
-  if(!m || caja.classList.contains('listo')) return;
-  caja.innerHTML = `<iframe src="https://open.spotify.com/embed/${m[1]}/${m[2]}" title="Nuestra playlist" allow="autoplay; clipboard-write; encrypted-media; fullscreen"></iframe>`;
-  caja.classList.add('listo');
-  $('#spotify').href = `https://open.spotify.com/${m[1]}/${m[2]}`;
-  $('#spotify').classList.remove('oculto');
-}
 function llenar(p){
   $('#relleno').setAttribute('y', 92 - 92*p);
   $('#porcentaje').textContent = Math.round(p*100) + '%';
@@ -578,30 +568,35 @@ function llenar(p){
 $('#teamo').onclick = ()=>{
   if(cargando) return;
   cargando = true;
-  $('#cierre').style.display = 'none';
-  $('#carga').classList.add('visible');
+  $('#teamo').classList.add('oculto');
+  $('#pistaCorazon').textContent = 'Cargando todo lo que te quiero…';
   const inicio = performance.now();
   (function paso(ahora){
-    const p = Math.min(Math.max((ahora-inicio)/3000,0),1);   // 3000 = duración de la carga en milisegundos
+    const p = Math.min(Math.max((ahora-inicio)/3500,0),1);   // 3500 = lo que tarda en cargar (milisegundos)
     llenar(p);
     if(p<1) return requestAnimationFrame(paso);
     $('#carga').classList.add('llena');
     setTimeout(()=>{
-      $('#respuesta').textContent = RESPUESTA_TE_AMO;
-      ponerPlaylist();
-      ir(5);
-      lanzar();
-    },1100);
+      const r = $('#carga svg').getBoundingClientRect();
+      $('#carga').classList.remove('llena');
+      $('#carga').classList.add('estalla');
+      lanzar(r.left+r.width/2, r.top+r.height/2);
+      setTimeout(()=>lanzar(r.left+r.width/2, r.top+r.height/2),180);
+      setTimeout(()=>{
+        $('#cierre').style.display = 'none';
+        $('#mensajeFinal').classList.add('visible');
+      },750);
+    },1000);
   })(inicio);
 };
 
 $('#reiniciar').onclick = ()=>{
   piezas = []; cargando = false; llenar(0);
-  $('#carga').classList.remove('visible','llena');
+  $('#carga').classList.remove('llena','estalla');
   $('#cierre').style.display = '';
-  $('#reproductor').classList.remove('listo');
-  $('#reproductor').textContent = 'Aquí aparecerá su playlist 🎶';   // también detiene la música
-  $('#spotify').classList.add('oculto');
+  $('#teamo').classList.remove('oculto');
+  $('#pistaCorazon').textContent = 'Toca el botón para cargar mi corazón';
+  $('#mensajeFinal').classList.remove('visible');
   $('#sobre').classList.remove('abierto');
   $('#pista').classList.remove('oculto');
   $('#abrirCarta').classList.add('oculto');
